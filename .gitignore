@@ -1,0 +1,10 @@
+# R
+.Rhistory
+.RData
+.Rproj.user/
+/*.tar.gz
+/*.Rcheck/
+
+# Extras
+.DS_Store
+_resources/
