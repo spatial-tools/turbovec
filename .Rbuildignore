@@ -2,4 +2,6 @@
 ^\.gitignore$
 ^.*\.Rproj$
 ^\.Rproj\.user$
+^src/rust/target$
+^src/.*\.(o|so|dll)$
 ^_resources$

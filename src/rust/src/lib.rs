@@ -1,0 +1,56 @@
+//! R bindings to the `turbovec` crate.
+//!
+//! The R wrappers in `R/turbovec_*.R` check every argument before calling
+//! these functions, so the code here only converts data and reports the
+//! errors the crate itself raises.
+
+use extendr_api::prelude::*;
+use turbovec_core::TurboQuantIndex;
+
+/// Index stored behind the R external pointer of a `turbovec_index`.
+pub struct TvIndex {
+    inner: TurboQuantIndex,
+}
+
+/// Converts an R matrix (column-major f64) to the row-major f32 buffer the
+/// crate expects, one vector per row.
+fn to_row_major_f32(m: &RMatrix<f64>) -> Vec<f32> {
+    let (nrow, ncol) = (m.nrows(), m.ncols());
+    let data = m.data();
+
+    let mut out = vec![0f32; nrow * ncol];
+
+    for col in 0..ncol {
+        for row in 0..nrow {
+            out[row * ncol + col] = data[col * nrow + row] as f32;
+        }
+    }
+    out
+}
+
+/// Turns a crate error into an R error with the crate's message.
+fn r_error(e: impl std::fmt::Display) -> Error {
+    Error::Other(e.to_string())
+}
+
+/// Builds an index from an `n x dim` matrix.
+/// @noRd
+#[extendr]
+fn turbovec_index_(x: RMatrix<f64>, bit_width: i32) -> Result<ExternalPtr<TvIndex>> {
+    let dim = x.ncols();
+    let mut index = TurboQuantIndex::new(dim, bit_width as usize).map_err(r_error)?;
+
+    // the crate rejects an empty buffer, so a matrix without rows gives an
+    // empty index
+    if x.nrows() > 0 {
+        index.add_2d(&to_row_major_f32(&x), dim).map_err(r_error)?;
+    }
+
+    // Return!
+    Ok(ExternalPtr::new(TvIndex { inner: index }))
+}
+
+extendr_module! {
+    mod turbovec;
+    fn turbovec_index_;
+}

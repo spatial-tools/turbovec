@@ -1,0 +1,24 @@
+[package]
+name = "turbovec-r"
+version = "1.1.2"
+edition = "2021"
+rust-version = "1.89"
+publish = false
+
+[lib]
+crate-type = ["staticlib", "lib"]
+name = "turbovec_r"
+
+# writes R/extendr-wrappers.R, src/Makevars runs it after each build
+[[bin]]
+name = "document"
+path = "document.rs"
+
+[dependencies]
+# The algorithm lives in the `turbovec` crate from crates.io. This crate only
+# converts data between R and it
+turbovec-core = { package = "turbovec", version = "1.1" }
+extendr-api = "0.8"
+
+# Standalone workspace, so cargo never picks up a parent Cargo.toml
+[workspace]
