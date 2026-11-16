@@ -1,0 +1,24 @@
+# Builds the Rust crate in src/rust as a static library and links it into
+# the package shared library, together with entrypoint.c.
+TARGET_DIR = ./rust/target
+
+LIBDIR = $(TARGET_DIR)/release
+STATLIB = $(LIBDIR)/libturbovec_r.a
+PKG_LIBS = -L$(LIBDIR) -lturbovec_r
+
+all: $(SHLIB)
+
+$(SHLIB): $(STATLIB)
+
+$(STATLIB):
+	export PATH="$(PATH):$(HOME)/.cargo/bin" && \
+	  cargo build --lib --release --manifest-path=./rust/Cargo.toml \
+	    --target-dir $(TARGET_DIR)
+
+	# regenerate R/extendr-wrappers.R from the functions in lib.rs
+	export PATH="$(PATH):$(HOME)/.cargo/bin" && \
+	  cargo run --release --bin document --manifest-path=./rust/Cargo.toml \
+	    --target-dir $(TARGET_DIR)
+
+clean:
+	rm -Rf $(SHLIB) $(STATLIB) $(OBJECTS) $(TARGET_DIR)
