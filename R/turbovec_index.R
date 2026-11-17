@@ -18,7 +18,7 @@
 #' `save()`: an index loaded back is invalid. Build it again from `x`
 #' instead.
 #'
-#' @return A `turbovec_index` object.
+#' @return A `turbovec_index` object. `length()` gives its number of vectors.
 #'
 #' @examples
 #' set.seed(1)
@@ -26,6 +26,8 @@
 #'
 #' index <- turbovec_index(x, bit_width = 4)
 #' index
+#'
+#' length(index)
 #'
 #' @seealso [turbovec_search()] to find the nearest vectors of a query.
 #' @export
@@ -40,4 +42,35 @@ turbovec_index <- function(x, bit_width = 4L) {
 
     # return!
     structure(list(ptr = ptr), class = "turbovec_index")
+}
+
+#' @export
+print.turbovec_index <- function(x, ...) {
+    # get index information object
+    info <- .index_info(x)
+    # show index details
+    cat(sprintf(
+        "<turbovec_index> %s vectors, dim %d, %d-bit\n",
+        format(info$n, big.mark = ","), info$dim, info$bit_width
+    ))
+    # return!
+    invisible(x)
+}
+
+#' @export
+length.turbovec_index <- function(x) {
+    as.integer(.index_info(x)$n)
+}
+
+#' @title Describe an index
+#' @name .index_info
+#'
+#' @description Reads the size of an index from native memory.
+#'
+#' @param index A `turbovec_index`.
+#'
+#' @return A list with `n` (number of vectors), `dim` and `bit_width`.
+#' @noRd
+.index_info <- function(index) {
+    turbovec_info_(index$ptr)
 }
