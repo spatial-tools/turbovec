@@ -50,7 +50,23 @@ fn turbovec_index_(x: RMatrix<f64>, bit_width: i32) -> Result<ExternalPtr<TvInde
     Ok(ExternalPtr::new(TvIndex { inner: index }))
 }
 
+/// Reports the size of an index: `list(n, dim, bit_width)`.
+///
+/// `n` is a double because the number of vectors can exceed R's integer range.
+/// @noRd
+#[extendr]
+fn turbovec_info_(index: ExternalPtr<TvIndex>) -> List {
+    let index = &index.inner;
+
+    list!(
+        n = index.len() as f64,
+        dim = index.dim_opt().unwrap_or(0) as i32,
+        bit_width = index.bit_width() as i32
+    )
+}
+
 extendr_module! {
     mod turbovec;
     fn turbovec_index_;
+    fn turbovec_info_;
 }

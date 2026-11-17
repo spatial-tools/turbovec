@@ -18,4 +18,10 @@ NULL
 #' @noRd
 turbovec_index_ <- function(x, bit_width) .Call(wrap__turbovec_index_, x, bit_width)
 
+#' Reports the size of an index: `list(n, dim, bit_width)`.
+#'
+#' `n` is a double because the number of vectors can exceed R's integer range.
+#' @noRd
+turbovec_info_ <- function(index) .Call(wrap__turbovec_info_, index)
+
 # nolint end
