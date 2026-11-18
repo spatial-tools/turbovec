@@ -1,0 +1,97 @@
+#' @title Stop with an argument error unless a condition holds
+#' @name .check_that
+#'
+#' @description Raises a `turbovec_error_argument` error when `condition` is
+#' not `TRUE`.
+#'
+#' @param condition A scalar logical expression already evaluated.
+#' @param message Error message used when the condition fails.
+#'
+#' @return `TRUE`, invisible, when the condition is confirmed.
+#' @noRd
+.check_that <- function(condition, message) {
+    if (!isTRUE(condition)) {
+        .stop_turbovec(message, "turbovec_error_argument")
+    }
+
+    invisible(TRUE)
+}
+
+#' @title Check a matrix of vectors
+#' @name .check_vectors
+#'
+#' @description Requires numeric vectors with finite values, one per row. A
+#' data frame is converted with `as.matrix()` and a plain vector becomes a
+#' matrix with one row.
+#'
+#' @param x Candidate vectors.
+#' @param name Argument name used in the error messages.
+#'
+#' @return `x` as a double matrix.
+#' @noRd
+.check_vectors <- function(x, name) {
+    # data frames and plain vectors become matrices
+    if (is.data.frame(x)) {
+        x <- as.matrix(x)
+    }
+    if (is.null(dim(x))) {
+        x <- matrix(x, nrow = 1L)
+    }
+    # values must be numbers
+    .check_that(
+        condition = is.numeric(x) && length(dim(x)) == 2L,
+        message = sprintf("`%s` must be a numeric matrix", name)
+    )
+    # values must be finite
+    .check_that(
+        condition = all(is.finite(x)),
+        message = sprintf("`%s` must not contain NA, NaN or Inf", name)
+    )
+    # the native code reads doubles
+    storage.mode(x) <- "double"
+    # return!
+    x
+}
+
+#' @title Check the vector dimension
+#' @name .check_dim
+#'
+#' @description Requires a positive number of columns that is a multiple
+#' of 8, as the turbovec quantizer works on blocks of 8 values.
+#'
+#' @param x Matrix of vectors, already checked by `.check_vectors()`.
+#'
+#' @return `x`, unchanged.
+#' @noRd
+.check_dim <- function(x) {
+    # check data dimensions
+    .check_that(
+        condition = ncol(x) > 0L && ncol(x) %% 8L == 0L,
+        message = sprintf(
+            "`ncol(x)` must be a positive multiple of 8, got %d", ncol(x)
+        )
+    )
+    # return!
+    x
+}
+
+#' @title Check the bit width
+#' @name .check_bit_width
+#'
+#' @description Requires one of the bit widths turbovec supports.
+#'
+#' @param bit_width Candidate bits per dimension.
+#'
+#' @return `bit_width` as a single integer.
+#' @noRd
+.check_bit_width <- function(bit_width) {
+    # check number
+    .check_that(
+        condition = {
+            is.numeric(bit_width) && length(bit_width) == 1L && bit_width %in% 2:4
+        },
+        message = "`bit_width` must be 2, 3 or 4"
+    )
+    # return as integer
+    as.integer(bit_width)
+}
