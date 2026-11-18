@@ -18,6 +18,9 @@
 #' `save()`: an index loaded back is invalid. Build it again from `x`
 #' instead.
 #'
+#' Invalid arguments raise an error of class `turbovec_error_argument`,
+#' which inherits from `turbovec_error`.
+#'
 #' @return A `turbovec_index` object. `length()` gives its number of vectors.
 #'
 #' @examples
@@ -32,10 +35,10 @@
 #' @seealso [turbovec_search()] to find the nearest vectors of a query.
 #' @export
 turbovec_index <- function(x, bit_width = 4L) {
-    # the native code reads a double matrix
-    x <- as.matrix(x)
-    storage.mode(x) <- "double"
-    bit_width <- as.integer(bit_width)
+    # pre-conditions: vectors and bit width must be valid
+    x <- .check_vectors(x, "x")
+    x <- .check_dim(x)
+    bit_width <- .check_bit_width(bit_width)
 
     # build the index in native memory
     ptr <- turbovec_index_(x, bit_width)
