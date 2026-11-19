@@ -75,5 +75,6 @@ length.turbovec_index <- function(x) {
 #' @return A list with `n` (number of vectors), `dim` and `bit_width`.
 #' @noRd
 .index_info <- function(index) {
+    index <- .check_index(index)
     turbovec_info_(index$ptr)
 }

@@ -119,6 +119,35 @@
     as.integer(k)
 }
 
+#' @title Check a turbovec index
+#' @name .check_index
+#'
+#' @description Requires an index built by [turbovec_index()] in this R
+#' session. An index read back with `readRDS()` has lost its native data:
+#' its external pointer is null.
+#'
+#' @param index Candidate index.
+#'
+#' @return `index`, unchanged.
+#' @noRd
+.check_index <- function(index) {
+    # object must be an index
+    .check_that(
+        condition = inherits(index, "turbovec_index"),
+        message = "`index` must be created by turbovec_index()"
+    )
+    # native data must be alive
+    .check_that(
+        condition = !identical(index$ptr, methods::new("externalptr")),
+        message = paste0(
+            "`index` is no longer valid: an index cannot be saved and ",
+            "loaded. Build it again with turbovec_index()"
+        )
+    )
+    # return!
+    index
+}
+
 #' @title Check that queries match the index dimension
 #' @name .check_queries_dim
 #'

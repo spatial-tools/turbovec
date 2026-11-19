@@ -40,8 +40,9 @@
 #' @seealso [turbovec_index()] to build the index.
 #' @export
 turbovec_search <- function(index, queries, k = 10L) {
-    # pre-conditions: queries and k must be valid
+    # pre-conditions: index, queries and k must be valid
     k <- .check_k(k)
+    index <- .check_index(index)
     queries <- .check_vectors(queries, "queries")
     queries <- .check_queries_dim(queries, .index_info(index)$dim)
 
