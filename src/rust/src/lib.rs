@@ -50,6 +50,26 @@ fn turbovec_index_(x: RMatrix<f64>, bit_width: i32) -> Result<ExternalPtr<TvInde
     Ok(ExternalPtr::new(TvIndex { inner: index }))
 }
 
+/// Searches the `k` nearest vectors of each query row.
+///
+/// Returns `list(scores, indices)`, both `nq x k` matrices. The crate
+/// clamps `k` to the index size and returns 0-based row-major results.
+/// They are converted to R's 1-based column-major layout here.
+/// @noRd
+#[extendr]
+fn turbovec_search_(index: ExternalPtr<TvIndex>, queries: RMatrix<f64>, k: i32) -> Result<List> {
+    let result = index
+        .inner
+        .try_search(&to_row_major_f32(&queries), k as usize)
+        .map_err(r_error)?;
+
+    let (nq, k) = (result.nq, result.k);
+    let scores = RMatrix::new_matrix(nq, k, |r, c| result.scores[r * k + c] as f64);
+    let indices = RMatrix::new_matrix(nq, k, |r, c| (result.indices[r * k + c] + 1) as i32);
+
+    Ok(list!(scores = scores, indices = indices))
+}
+
 /// Reports the size of an index: `list(n, dim, bit_width)`.
 ///
 /// `n` is a double because the number of vectors can exceed R's integer range.
@@ -68,5 +88,6 @@ fn turbovec_info_(index: ExternalPtr<TvIndex>) -> List {
 extendr_module! {
     mod turbovec;
     fn turbovec_index_;
+    fn turbovec_search_;
     fn turbovec_info_;
 }

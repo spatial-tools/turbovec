@@ -18,6 +18,14 @@ NULL
 #' @noRd
 turbovec_index_ <- function(x, bit_width) .Call(wrap__turbovec_index_, x, bit_width)
 
+#' Searches the `k` nearest vectors of each query row.
+#'
+#' Returns `list(scores, indices)`, both `nq x k` matrices. The crate
+#' clamps `k` to the index size and returns 0-based row-major results;
+#' they are converted to R's 1-based column-major layout here.
+#' @noRd
+turbovec_search_ <- function(index, queries, k) .Call(wrap__turbovec_search_, index, queries, k)
+
 #' Reports the size of an index: `list(n, dim, bit_width)`.
 #'
 #' `n` is a double because the number of vectors can exceed R's integer range.
