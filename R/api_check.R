@@ -95,3 +95,48 @@
     # return as integer
     as.integer(bit_width)
 }
+
+#' @title Check the number of neighbours
+#' @name .check_k
+#'
+#' @description Requires one whole number of at least 1 within R's integer
+#' range.
+#'
+#' @param k Candidate number of neighbours.
+#'
+#' @return `k` as a single integer.
+#' @noRd
+.check_k <- function(k) {
+    # verify the number of neighbours
+    .check_that(
+        condition = {
+            is.numeric(k) && length(k) == 1L && !is.na(k) &&
+                k >= 1 && k <= .Machine$integer.max && k == round(k)
+        },
+        message = "`k` must be a single whole number >= 1"
+    )
+    # return as integer
+    as.integer(k)
+}
+
+#' @title Check that queries match the index dimension
+#' @name .check_queries_dim
+#'
+#' @description Requires queries with as many columns as the index vectors.
+#'
+#' @param queries Matrix of queries, already checked by `.check_vectors()`.
+#' @param dim Dimension of the index vectors.
+#'
+#' @return `queries`, unchanged.
+#' @noRd
+.check_queries_dim <- function(queries, dim) {
+    .check_that(
+        condition = ncol(queries) == dim,
+        message = sprintf(
+            "`queries` have %d columns but the index has dim %d",
+            ncol(queries), dim
+        )
+    )
+    # return!
+    queries
+}

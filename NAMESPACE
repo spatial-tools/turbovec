@@ -3,4 +3,5 @@
 S3method(length,turbovec_index)
 S3method(print,turbovec_index)
 export(turbovec_index)
+export(turbovec_search)
 useDynLib(turbovec, .registration = TRUE)
