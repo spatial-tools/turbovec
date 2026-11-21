@@ -10,3 +10,9 @@ fixture_vectors <- function(n, dim, seed = 1L) {
     normalise_rows(matrix(rnorm(n * dim), nrow = n, ncol = dim))
 }
 
+# exact top-k row numbers of each query, computed without compression
+brute_force_top_k <- function(x, queries, k) {
+    scores <- queries %*% t(x)
+
+    t(apply(scores, 1L, function(s) order(s, decreasing = TRUE)[seq_len(k)]))
+}
