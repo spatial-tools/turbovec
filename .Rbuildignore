@@ -1,5 +1,6 @@
 ^\.git$
 ^\.gitignore$
+^\.lintr$
 ^.*\.Rproj$
 ^\.Rproj\.user$
 ^src/rust/target$
