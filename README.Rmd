@@ -1,0 +1,68 @@
+---
+output: github_document
+---
+
+<!-- README.md is generated from README.Rmd. Please edit that file -->
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+# turbovec
+
+R package to **search** large sets of numeric vectors, such as embeddings, by storing them at 2 to 4 bits per dimension with [TurboQuant](https://crates.io/crates/turbovec). The search runs on the compressed form with SIMD kernels.
+
+## Installation
+
+`turbovec` is written in Rust, so make sure Cargo and rustc are installed. Then install the package from source:
+
+```{r, eval = FALSE}
+# install.packages("remotes")
+remotes::install_local("spatial-tools/turbovec")
+```
+
+## Usage
+
+The typical workflow of `turbovec` has two steps.
+
+### 1. Build an index
+
+`turbovec_index()` compresses a matrix with one vector per row. The number of columns must be a multiple of 8:
+
+```{r index}
+library(turbovec)
+
+set.seed(1)
+
+# generate data and scale rows to unit length, so scores are cosine similarities
+x <- matrix(rnorm(10000 * 64), nrow = 10000, ncol = 64)
+x <- x / sqrt(rowSums(x^2))
+
+index <- turbovec_index(x, bit_width = 4)
+index
+```
+
+### 2. Search it
+
+`turbovec_search()` returns the `k` best matches of each query, with their scores and their row numbers in `x`:
+
+```{r search}
+result <- turbovec_search(index, x[1:3, ], k = 5)
+
+result$indices
+round(result$scores, 3)
+```
+
+## Functions
+
+| Function | Purpose |
+|----------|---------|
+| `turbovec_index()` | Compress a matrix of vectors into an index |
+| `turbovec_search()` | Find the nearest vectors of each query |
+
+## License
+
+MIT. See [LICENSE](LICENSE).

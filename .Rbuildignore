@@ -3,6 +3,7 @@
 ^\.lintr$
 ^.*\.Rproj$
 ^\.Rproj\.user$
+^README\.Rmd$
 ^src/rust/target$
 ^src/.*\.(o|so|dll)$
 ^_resources$
