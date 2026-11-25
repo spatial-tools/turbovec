@@ -6,7 +6,7 @@ LIBDIR = $(TARGET_DIR)/release
 STATLIB = $(LIBDIR)/libturbovec_r.a
 PKG_LIBS = -L$(LIBDIR) -lturbovec_r
 
-all: $(SHLIB)
+all: $(SHLIB) rust_clean
 
 $(SHLIB): $(STATLIB)
 
@@ -19,6 +19,10 @@ $(STATLIB):
 	export PATH="$(PATH):$(HOME)/.cargo/bin" && \
 	  cargo run --release --bin document --manifest-path=./rust/Cargo.toml \
 	    --target-dir $(TARGET_DIR)
+
+# remove intermediate build files once the shared library is linked
+rust_clean: $(SHLIB)
+	rm -Rf $(LIBDIR)/build
 
 clean:
 	rm -Rf $(SHLIB) $(STATLIB) $(OBJECTS) $(TARGET_DIR)
