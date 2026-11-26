@@ -40,7 +40,7 @@ x <- x / sqrt(rowSums(x^2))
 
 ## 2. Build an index
 
-`turbovec_index()` compresses the matrix. `bit_width` sets the bits per dimension: more bits give more accurate scores and a larger index.
+`turbovec_index()` compresses the matrix. The `bit_width` argument sets the bits per dimension: more bits give more accurate scores and a larger index.
 
 ```{r index}
 index <- turbovec_index(x, bit_width = 4)
@@ -57,13 +57,13 @@ length(index)
 result <- turbovec_search(index, x[1:3, ], k = 5)
 ```
 
-`result$indices` holds the row numbers of the matches in `x`:
+In the result object, the `result$indices` holds the row numbers of the matches in `x`:
 
 ```{r indices}
 result$indices
 ```
 
-`result$scores` holds their scores. Each query finds itself first, with a score close to 1:
+Also, the `result$scores` holds their scores. Each query finds itself first, with a score close to 1:
 
 ```{r scores}
 round(result$scores, 3)
