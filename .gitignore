@@ -14,3 +14,6 @@ src/rust/target/
 # Extras
 .DS_Store
 _resources/
+
+/doc/
+/Meta/
