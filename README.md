@@ -1,7 +1,7 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# turbovec
+# turbovec <img src="man/figures/logo.png" align="right" height="172" alt="turbovec logo" />
 
 R package to **search** large sets of numeric vectors, such as
 embeddings, by storing them at 2 to 4 bits per dimension with
@@ -70,4 +70,4 @@ round(result$scores, 3)
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+Code is MIT licensed. See [LICENSE](LICENSE).
