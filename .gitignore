@@ -15,5 +15,7 @@ src/rust/target/
 .DS_Store
 _resources/
 
+# pkgdown site
+docs/
 /doc/
 /Meta/

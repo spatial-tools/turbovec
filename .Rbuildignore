@@ -6,6 +6,9 @@
 ^README\.Rmd$
 ^src/rust/target$
 ^src/.*\.(o|so|dll)$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$
 ^_resources$
 ^doc$
 ^Meta$

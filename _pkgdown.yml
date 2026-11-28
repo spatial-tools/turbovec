@@ -1,0 +1,11 @@
+template:
+  bootstrap: 5
+reference:
+- title: Package
+  contents:
+  - turbovec-package
+- title: Indexing & search
+  desc: Compress vectors into an index and query it.
+  contents:
+  - turbovec_index
+  - turbovec_search
