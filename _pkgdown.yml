@@ -9,3 +9,8 @@ reference:
   contents:
   - turbovec_index
   - turbovec_search
+articles:
+- title: Articles
+  navbar: ~
+  contents:
+  - articles/alphaearth

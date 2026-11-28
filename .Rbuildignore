@@ -10,5 +10,6 @@
 ^docs$
 ^pkgdown$
 ^_resources$
+^vignettes/articles$
 ^doc$
 ^Meta$
