@@ -5,6 +5,7 @@
 //! errors the crate itself raises.
 
 use extendr_api::prelude::*;
+use extendr_api::Result;
 use turbovec_core::TurboQuantIndex;
 
 /// Index stored behind the R external pointer of a `turbovec_index`.

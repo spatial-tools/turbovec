@@ -11,6 +11,10 @@ all: $(SHLIB) rust_clean
 $(SHLIB): $(STATLIB)
 
 $(STATLIB):
+	# report the toolchain versions before compiling, as R CMD check expects
+	export PATH="$(PATH):$(HOME)/.cargo/bin" && \
+	  rustc --version && cargo --version
+
 	export PATH="$(PATH):$(HOME)/.cargo/bin" && \
 	  cargo build --lib --release --manifest-path=./rust/Cargo.toml \
 	    --target-dir $(TARGET_DIR)

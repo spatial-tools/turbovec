@@ -18,7 +18,7 @@ path = "document.rs"
 # The algorithm lives in the `turbovec` crate from crates.io. This crate only
 # converts data between R and it. The version is pinned to avoid surprises
 turbovec-core = { package = "turbovec", version = "=1.1.2" }
-extendr-api = "0.8"
+extendr-api = "0.9"
 
 # Standalone workspace, so cargo never picks up a parent Cargo.toml
 [workspace]
