@@ -24,9 +24,11 @@ $(STATLIB):
 	  cargo run --release --bin document --manifest-path=./rust/Cargo.toml \
 	    --target-dir $(TARGET_DIR)
 
-# remove intermediate build files once the shared library is linked
+# remove the static library and intermediate build files once the shared
+# library is linked; R CMD check would otherwise report the exit/abort
+# symbols of the Rust standard library found in it
 rust_clean: $(SHLIB)
-	rm -Rf $(LIBDIR)/build
+	rm -Rf $(STATLIB) $(LIBDIR)/build
 
 clean:
 	rm -Rf $(SHLIB) $(STATLIB) $(OBJECTS) $(TARGET_DIR)
