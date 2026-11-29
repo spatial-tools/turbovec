@@ -1,7 +1,15 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# turbovec <img src="man/figures/logo.png" align="right" height="172" alt="turbovec logo" />
+# turbovec <img src="man/figures/logo.png" align="right" height="192" alt="turbovec logo" />
+
+<!-- badges: start -->
+
+[![R-CMD-check](https://github.com/spatial-tools/turbovec/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/spatial-tools/turbovec/actions/workflows/R-CMD-check.yaml)
+[![pkgdown](https://github.com/spatial-tools/turbovec/actions/workflows/pkgdown.yaml/badge.svg)](https://github.com/spatial-tools/turbovec/actions/workflows/pkgdown.yaml)
+[![Lifecycle:
+experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+<!-- badges: end -->
 
 R package to **search** large sets of numeric vectors, such as
 embeddings, by storing them at 2 to 4 bits per dimension with
