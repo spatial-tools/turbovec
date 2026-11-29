@@ -69,6 +69,6 @@ index <- turbovec_index(x)
 result <- turbovec_search(index, x[1:2, ], k = 3)
 result$indices
 #>      [,1] [,2] [,3]
-#> [1,]    1   34   97
+#> [1,]    1   34   63
 #> [2,]    2   95   75
 ```
