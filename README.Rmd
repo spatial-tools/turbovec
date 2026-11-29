@@ -63,6 +63,13 @@ round(result$scores, 3)
 | `turbovec_index()` | Compress a matrix of vectors into an index |
 | `turbovec_search()` | Find the nearest vectors of each query |
 
+## Learn more
+
+Full documentation and articles live on the package website:
+
+- [Getting started](https://spatial-tools.github.io/turbovec/articles/turbovec.html)
+- [Finding water in satellite embeddings](https://spatial-tools.github.io/turbovec/articles/alphaearth.html)
+
 ## License
 
 Code is MIT licensed. See [LICENSE](LICENSE).
